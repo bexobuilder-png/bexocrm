@@ -4,6 +4,7 @@ import * as React from "react"
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 
 import { cn } from "@/lib/utils"
+import { GlassLayer } from "@/components/liquid-glass"
 
 // Root: primary token when checked (responds to the active color theme),
 // slate when unchecked.
@@ -14,8 +15,9 @@ function Switch({
   return (
     <SwitchPrimitive.Root
       data-slot="switch"
+      data-glass-host=""
       className={cn(
-        "inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors",
+        "relative isolate inline-flex h-5 w-9 shrink-0 cursor-pointer items-center rounded-full border-2 border-transparent transition-colors",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         "disabled:cursor-not-allowed disabled:opacity-50",
         "data-[checked]:bg-primary data-[unchecked]:bg-muted",
@@ -23,6 +25,7 @@ function Switch({
       )}
       {...props}
     >
+      <GlassLayer surface="hybrid" swell={false} />
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"
         className={cn(

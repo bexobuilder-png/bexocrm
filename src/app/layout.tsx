@@ -6,6 +6,8 @@ import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/hooks/use-theme";
 import { ThemedToaster } from "@/components/themed-toaster";
+import { GlacierBackground } from "@/components/visual/glacier-background";
+import { GlassSurfaceProvider } from "@/components/liquid-glass";
 import {
   DEFAULT_MODE,
   DEFAULT_THEME,
@@ -117,8 +119,11 @@ export default async function RootLayout({
       <body className="min-h-full bg-background text-foreground font-sans">
         <NextIntlClientProvider messages={messages} locale={locale}>
           <ThemeProvider>
-            {children}
-            <ThemedToaster />
+            <GlassSurfaceProvider surface="hybrid">
+              <GlacierBackground />
+              <div className="relative z-10 min-h-screen">{children}</div>
+              <ThemedToaster />
+            </GlassSurfaceProvider>
           </ThemeProvider>
         </NextIntlClientProvider>
       </body>

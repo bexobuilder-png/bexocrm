@@ -243,3 +243,80 @@ html[data-theme="rose"] {
     @apply font-sans;
   }
 }
+
+/* Glacier Breath ambient backdrop. The positions are CSS variables so the
+   client animation can move each mesh blob smoothly without rebuilding the
+   gradient or quantising its coordinates. */
+.glacier-background {
+  --glacier-1-x: 59.99%;
+  --glacier-1-y: 56.28%;
+  --glacier-2-x: 37.64%;
+  --glacier-2-y: 65.55%;
+  --glacier-3-x: 47.49%;
+  --glacier-3-y: 17.81%;
+  --glacier-4-x: 71.43%;
+  --glacier-4-y: 85.13%;
+  --glacier-5-x: 12.15%;
+  --glacier-5-y: 40.39%;
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-color: #5d78c9;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E"),
+    radial-gradient(circle at var(--glacier-1-x) var(--glacier-1-y), rgba(247, 251, 255, 1) 0%, rgba(247, 251, 255, .844) 10.97%, rgba(247, 251, 255, .5) 21.95%, rgba(247, 251, 255, .156) 32.92%, transparent 43.9%),
+    radial-gradient(circle at var(--glacier-2-x) var(--glacier-2-y), rgba(207, 232, 247, 1) 0%, rgba(207, 232, 247, .844) 13.6%, rgba(207, 232, 247, .5) 27.2%, rgba(207, 232, 247, .156) 40.8%, transparent 54.4%),
+    radial-gradient(circle at var(--glacier-3-x) var(--glacier-3-y), rgba(143, 211, 232, 1) 0%, rgba(143, 211, 232, .844) 15.79%, rgba(143, 211, 232, .5) 31.57%, rgba(143, 211, 232, .156) 47.36%, transparent 63.15%),
+    radial-gradient(circle at var(--glacier-4-x) var(--glacier-4-y), rgba(169, 180, 245, 1) 0%, rgba(169, 180, 245, .844) 17.8%, rgba(169, 180, 245, .5) 35.6%, rgba(169, 180, 245, .156) 53.4%, transparent 71.2%),
+    radial-gradient(circle at var(--glacier-5-x) var(--glacier-5-y), rgba(93, 120, 201, 1) 0%, rgba(93, 120, 201, .844) 19.73%, rgba(93, 120, 201, .5) 39.45%, rgba(93, 120, 201, .156) 59.18%, transparent 78.9%);
+  background-size: 120px 120px, auto, auto, auto, auto, auto;
+  background-blend-mode: overlay, normal, normal, normal, normal, normal;
+}
+
+.auth-glass-page [data-slot="card"] {
+  background-color: rgb(255 255 255 / 76%);
+  border-color: rgb(255 255 255 / 82%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 92%),
+    0 20px 55px -28px rgb(40 73 112 / 28%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(125%);
+}
+
+.auth-glass-page {
+  --background: #f7fbff;
+  --foreground: #18283d;
+  --card: #ffffff;
+  --card-2: #f7faff;
+  --card-foreground: #18283d;
+  --popover: #ffffff;
+  --popover-foreground: #18283d;
+  --secondary: #edf4fb;
+  --secondary-foreground: #21344b;
+  --muted: #edf4fb;
+  --muted-foreground: #5c6e84;
+  --accent: #e7f0fa;
+  --accent-foreground: #21344b;
+  --border: #cbd9e8;
+  --input: #cbd9e8;
+  --ring: #7b61e8;
+  color: var(--foreground);
+  background: rgb(247 251 255 / 12%);
+  color-scheme: light;
+}
+
+[data-glass-host] > [data-slot="input"] {
+  background-color: transparent !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -4,6 +4,7 @@ import type { ReactNode } from 'react'
 import { ArrowDown, ArrowUp, Info, Minus } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 
+import { GlassCard } from '@/components/liquid-glass'
 import { Card } from '@/components/ui/card'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import type { Change } from '@/lib/dashboard/overview'
@@ -59,7 +60,7 @@ export function KpiTile({
   footer: ReactNode
 }) {
   return (
-    <Card size="sm" className="gap-2 px-4">
+    <GlassCard className="flex flex-col gap-2 rounded-xl border border-white/30 px-4 py-3 text-sm text-card-foreground">
       <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
         <span className="truncate">{title}</span>
         <Tooltip>
@@ -81,7 +82,7 @@ export function KpiTile({
         <span className="truncate text-xs text-muted-foreground">{comparisonLabel}</span>
       </div>
       {footer}
-    </Card>
+    </GlassCard>
   )
 }
 
